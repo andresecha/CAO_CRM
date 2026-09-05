@@ -54,7 +54,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Assemble public/ (root + /ontology/ + /ontology/1.0/, matching the previous GitLab Pages layout)
         run: |
@@ -65,7 +65,7 @@ jobs:
           cp -f ontology/CAO_CRM-1.0.rdf ontology/CAO_CRM-1.0.ttl ontology/CAO_CRM-1.0.nt ontology/CAO_CRM-1.0.jsonld public/ontology/
           echo "www.cao-crm.eu" > public/CNAME
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
@@ -77,4 +77,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
