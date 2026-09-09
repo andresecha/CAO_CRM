@@ -1,0 +1,212 @@
+# CAO_CRM (Corpus Author Ontology CRM) -- Romanian interface strings
+#
+# STATUS: REVIEWED BY A NATIVE SPEAKER.
+# Roxana Patras (Universitatea „Alexandru Ioan Cuza”, Iaşi, Romania --
+# https://dhl.uaic.ro/taqwa/elementor-page-2114/members-2/) reviewed these strings
+# and returned them on 2026-09-09, in a second pass after the one she returned on
+# 2026-09-01 for the 130 glossary terms, the introduction, the abstract, the
+# description and the acknowledgments -- these strings did not exist yet at that
+# point. She corrected 24 of them and left the prose blocks and the front matter
+# as drafted. The corrected document is archived in review/review-chrome-ro.md.
+#
+# Her corrections were mostly grammatical rather than lexical, and they run in one
+# direction: definite articles where the draft used bare nouns ("Proprietățile
+# obiectului" for "Proprietăți de obiect"), and the analytic "are ca" where the
+# draft used a bare verb ("are ca subclase" for "are subclase"). Follow that
+# pattern if new interface strings are ever added.
+#
+# WHY THIS FILE EXISTS
+# Widoco 1.4.25 ships UI-string bundles for en/es/fr/it/pt/de/nl/cs only, and
+# LODE ships label files for the same set: there is no `widoco/ro.properties`
+# and no `lode/ro.xml`, in the pinned 1.4.25 jar or in dgarijo/Widoco master
+# (checked 2026-09-03; 1.4.25 is still the latest release). `-lang ro` therefore
+# makes Widoco log "Language file not found for ro!! Loading english by default"
+# and render every section heading, cross-reference label, legend entry and
+# metadata label in English, around fully Romanian content. This file supplies
+# the missing bundle; docs/postprocess_ro_chrome.py applies it to the generated
+# HTML. Nothing here ever reaches ontology/CAO_CRM-1.0.rdf -- these are strings
+# belonging to the documentation tool, not to the model.
+#
+# `en` is Widoco's/LODE's own English string, kept verbatim as the lookup key --
+# do not edit it, or the match against the generated HTML breaks.
+# `fr` is Widoco's/LODE's own French string, extracted from the same jar. It is
+# there for the reviewer: an authoritative parallel rendering of the same
+# interface concept, which the English alone does not give.
+# `ro` is ours, and is the only column meant to be corrected.
+#
+# `use` names the anchor docs/postprocess_ro_chrome.py applies the string
+# through; it is structural, not editorial. See that script for each rule.
+
+meta:
+  status: native-review-complete
+  reviewer: Roxana Patras (Universitatea „Alexandru Ioan Cuza”, Iaşi, Romania)
+  drafted: 2026-09-03
+  reviewed: 2026-09-09
+  widoco_version: "1.4.25"
+  applies_to:
+    - docs/site/index-ro.html
+    - docs/site/provenance/provenance-ro.html
+
+strings:
+
+  # -- LODE relation labels: the <dt> of every <dl class="description">, i.e. the
+  # -- line above each list of super-classes, domains, ranges... in the
+  # -- cross-reference section. Matched on the exact stripped text of the <dt>.
+  - {use: dt, source: lode, key: hassuperclasses,         en: "has super-classes",          fr: "a pour super-classes",       ro: "are supraclase"}
+  - {use: dt, source: lode, key: hassubclasses,           en: "has sub-classes",            fr: "a pour sous-classes",        ro: "are ca subclase"}
+  - {use: dt, source: lode, key: hassuperproperties,      en: "has super-properties",       fr: "a pour super-propriétés",    ro: "are ca supraproprietăți"}
+  - {use: dt, source: lode, key: hassubproperties,        en: "has sub-properties",         fr: "a pour sous-propriétés",     ro: "are ca subproprietăți"}
+  - {use: dt, source: lode, key: isindomainof,            en: "is in domain of",            fr: "a pour domaine",             ro: "este inclus în domeniul lui"}
+  - {use: dt, source: lode, key: isinrangeof,             en: "is in range of",             fr: "a pour cible",               ro: "este inclus în codomeniul lui"}
+  - {use: dt, source: lode, key: hasdomain,               en: "has domain",                 fr: "a pour domaine",             ro: "are ca domeniu"}
+  - {use: dt, source: lode, key: hasrange,                en: "has range",                  fr: "a pour cible",               ro: "are ca codomeniu"}
+  - {use: dt, source: lode, key: isinverseof,             en: "is inverse of",              fr: "est inverse de",             ro: "este inversul lui"}
+  - {use: dt, source: lode, key: issubclassof,            en: "is subclass of",             fr: "est une sous-classe de",     ro: "este o subclasă a"}
+  - {use: dt, source: lode, key: isequivalentto,          en: "is equivalent to",           fr: "est équivalent à",           ro: "este echivalent cu"}
+  - {use: dt, source: lode, key: isdisjointwith,          en: "is disjoint with",           fr: "est disjoint de",            ro: "este disjunct cu"}
+  - {use: dt, source: lode, key: isdefinedby,             en: "Is defined by",              fr: "Est défini par",             ro: "Este definit de"}
+  - {use: dt, source: lode, key: hasmembers,              en: "has members",                fr: "a pour membres",             ro: "are ca membri"}
+  - {use: dt, source: lode, key: haskeys,                 en: "has keys",                   fr: "a pour clés",                ro: "are ca chei"}
+  - {use: dt, source: lode, key: individualassertions,    en: "has facts",                  fr: "a pour faits",               ro: "are ca fapte"}
+  - {use: dt, source: lode, key: hasequivalentproperties, en: "has equivalent properties",  fr: "a pour propriétés équivalentes", ro: "are ca proprietăți echivalente"}
+  - {use: dt, source: lode, key: hassubpropertychains,    en: "has sub-property chains",    fr: "a pour chaînes de sous-propriétés", ro: "are ca lanțuri de subproprietăți"}
+
+  # -- <span class="backlink">: reassembled from these parts, e.g.
+  # -- "back to ToC or Class ToC" -> "înapoi la cuprins sau cuprinsul claselor".
+  # -- "înapoi la" / "cuprins" are already the wording used by the reviewed
+  # -- intro-ro.html, so the two agree on the same page.
+  - {use: backlink, source: lode, key: backto,               en: "back to",                  fr: "Retour à",                              ro: "înapoi la"}
+  - {use: backlink, source: lode, key: tocabbr,              en: "ToC",                      fr: "Table des matières",                    ro: "Cuprins"}
+  - {use: backlink, source: lode, key: or,                   en: "or",                       fr: "ou",                                    ro: "sau"}
+  - {use: backlink, source: lode, key: classtoc,             en: "Class ToC",                fr: "Retour vers les classes",               ro: "Clasele Cuprinsului"}
+  - {use: backlink, source: lode, key: objectpropertytoc,    en: "Object Property ToC",      fr: "Retour vers les propriétés d'objet",    ro: "Proprietățile obiectelor Cuprinsului"}
+  - {use: backlink, source: lode, key: datapropertytoc,      en: "Data Property ToC",        fr: "Retour vers les propriétés de données", ro: "Proprietățile datelor Cuprinsului"}
+  - {use: backlink, source: lode, key: annotationpropertytoc,en: "Annotation Property ToC",  fr: "Retour vers les annotations de propriétés", ro: "Proprietățile adnotării Cuprinsului"}
+
+  # -- Section headings (h2/h3/h4) and the term-type headline blocks.
+  - {use: heading, source: widoco, key: abstract,         en: "Abstract",              fr: "Résumé",              ro: "Rezumat"}
+  - {use: heading, source: widoco, key: overviewTitle,    en: "Overview",              fr: "Aperçu",              ro: "Prezentare generală"}
+  - {use: heading, source: widoco, key: descriptionTitle, en: "Description",           fr: "Description",         ro: "Descriere"}
+  - {use: heading, source: widoco, key: referencesTitle,  en: "References",            fr: "Références",          ro: "Referințe"}
+  - {use: heading, source: widoco, key: ackTitle,         en: "Acknowledgments",       fr: "Remerciements",       ro: "Mulțumiri"}
+  - {use: heading, source: widoco, key: legend,           en: "Legend",                fr: "Légende",             ro: "Legendă"}
+  - {use: heading, source: widoco, key: classes,          en: "Classes",               fr: "Classes",             ro: "Clase"}
+  - {use: heading, source: widoco, key: objProp,          en: "Object Properties",     fr: "Propriétés d'objet",  ro: "Proprietățile obiectului"}
+  - {use: heading, source: widoco, key: dataProp,         en: "Data Properties",       fr: "Propriétés de donnée",ro: "Proprietățile datelor"}
+  - {use: heading, source: widoco, key: annProp,          en: "Annotation Properties", fr: "Annotation de propriétés", ro: "Proprietățile adnotării"}
+
+  # -- The two composite headings, whose English wraps the ontology's own name:
+  # -- "Cross-reference for <NAME> classes, object properties and data properties".
+  - {use: crossref, source: widoco, key: crossRefTitle,  en: "Cross-reference for", fr: "Réference croisée pour", ro: "Referințe încrucișate pentru"}
+  - {use: crossref, source: widoco, key: crossRefTitle2, en: "classes, object properties and data properties", fr: "classes, propriétés d'objet et propriétés de donnée", ro: "clase, proprietățile obiectului și proprietățile datelor"}
+
+  # -- Labels of the metadata block at the top of the page (<dt> of the header <dl>).
+  # -- NOTE: Widoco's `Date issued` *value* string is deliberately absent here. It is
+  # -- a fallback value, not a label, and docs/build.sh replaces it with the real date
+  # -- via a sed on the literal "<dd>Date issued</dd>" further down the pipeline --
+  # -- translating it here would break that substitution.
+  - {use: meta, source: widoco, key: date,          en: "Release:",                fr: "Release:",                     ro: "Data publicării:"}
+  - {use: meta, source: widoco, key: dateModified,  en: "Modified on:",            fr: "Date modifiée:",               ro: "Modificat la:"}
+  - {use: meta, source: widoco, key: thisVersion,   en: "This version:",           fr: "Cette version:",               ro: "Această versiune:"}
+  - {use: meta, source: widoco, key: latestVersion, en: "Latest version:",         fr: "Dernière version:",            ro: "Ultima versiune:"}
+  - {use: meta, source: widoco, key: revision,      en: "Revision:",               fr: "Révision:",                    ro: "Revizie:"}
+  - {use: meta, source: widoco, key: issued,        en: "Issued on:",              fr: "Émis le:",                     ro: "Emis la:"}
+  - {use: meta, source: widoco, key: authors,       en: "Authors:",                fr: "Auteurs:",                     ro: "Autori:"}
+  - {use: meta, source: widoco, key: contributors,  en: "Contributors:",           fr: "Contributeurs:",               ro: "Contribuitori:"}
+  - {use: meta, source: widoco, key: source,        en: "Source:",                 fr: "Source:",                      ro: "Sursă:"}
+  - {use: meta, source: widoco, key: serialization, en: "Download serialization:", fr: "Télécharger sérialisation:",   ro: "Descărcați serializarea:"}
+  - {use: meta, source: widoco, key: license,       en: "License:",                fr: "Licence:",                     ro: "Licență:"}
+  - {use: meta, source: widoco, key: citeAs,        en: "Cite as:",                fr: "Citer en tant que:",           ro: "Citați ca:"}
+  - {use: prose, source: widoco, key: provHead,      en: "Provenance of this page", fr: "Provenance de cette page",     ro: "Proveniența acestei pagini"}
+
+  # -- title= tooltips on the small superscript type markers (c / op / dp / ap),
+  # -- both the per-term singular form and the plural form used in the legend.
+  - {use: suptitle, source: lode, key: class,               en: "class",               fr: "classe",                 ro: "clasă"}
+  - {use: suptitle, source: lode, key: objectproperty,      en: "object property",     fr: "Propriété d'objet",      ro: "proprietatea obiectului"}
+  - {use: suptitle, source: lode, key: dataproperty,        en: "data property",       fr: "Propriété de donnée",    ro: "proprietatea datelor"}
+  - {use: suptitle, source: lode, key: annotationproperty,  en: "annotation property", fr: "Annotation de propriété",ro: "proprietatea adnotării"}
+  - {use: suptitle, source: widoco, key: classesPlural,     en: "Classes",             fr: "Classes",                ro: "Clase"}
+  - {use: suptitle, source: widoco, key: objPropPlural,     en: "Object Properties",   fr: "Propriétés d'objet",     ro: "Proprietățile obiectului"}
+  - {use: suptitle, source: widoco, key: dataPropPlural,    en: "Data Properties",     fr: "Propriétés de donnée",   ro: "Proprietățile datelor"}
+  - {use: suptitle, source: widoco, key: annPropPlural,     en: "Annotation Properties", fr: "Annotation de propriétés", ro: "Proprietățile adnotării"}
+
+  # -- The table of contents is assembled client-side by Widoco's own jQuery
+  # -- (loadTOC() in the page's inline <script>), so its heading only exists as a
+  # -- string literal inside that script.
+  - {use: script, source: widoco, key: tableOfContents, en: "<h2>Table of contents</h2>", fr: "<h2>Sommaire</h2>", ro: "<h2>Cuprins</h2>"}
+
+  # -- Running prose emitted by Widoco itself, split at the <a> tags it embeds so
+  # -- the links survive the substitution. Fragments are matched and replaced in
+  # -- order; keep them aligned one-to-one between `en` and `ro`.
+  - use: prose
+    source: widoco
+    key: crossRefPlaceHolder
+    en: ["This section provides details for each class and property defined by"]
+    fr: ["Cette section donne les détails de chaque classe et propriété définie par"]
+    ro: ["Această secțiune prezintă detalii pentru fiecare clasă și proprietate definită de"]
+  - use: prose
+    source: widoco
+    key: ackText
+    en:
+      - "The authors would like to thank "
+      - " for developing "
+      - ", a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and "
+      - " for developing "
+      - ", the program used to create the template used in this documentation."
+    fr:
+      - "Les auteurs voudraient remercier "
+      - " pour le développement de "
+      - ", un Live OWL Documentation Environment, utilisé pour représenter la section de référencement croisé de ce document et "
+      - " pour le développement de "
+      - ", le programme utilisé pour créer le modèle de cette documentation."
+    ro:
+      - "Autorii doresc să îi mulțumească lui "
+      - " pentru dezvoltarea "
+      - ", un Live OWL Documentation Environment, utilizat pentru a reprezenta secțiunea de referințe încrucișate a acestui document, și lui "
+      - " pentru dezvoltarea "
+      - ", programul folosit pentru a crea șablonul acestei documentații."
+
+  # -- provenance-ro.html: a separate, much smaller page Widoco generates from the
+  # -- same bundle. Same treatment, its own set of keys.
+  - {use: prov, source: widoco, key: prov1,      en: "Provenance for",              fr: "Provenance pour",           ro: "Proveniența pentru"}
+  - {use: prov, source: widoco, key: prov2,      en: "Documentation",               fr: "Documentation",             ro: "Documentație"}
+  - {use: prov, source: widoco, key: createdBy,  en: "Ontology created by:",        fr: "Ontologie créée par:",      ro: "Ontologie creată de:"}
+  - {use: prov, source: widoco, key: contribBy,  en: "Ontology contributed to by:", fr: "Contributeurs:",            ro: "Contribuitori la ontologie:"}
+  - {use: prov, source: widoco, key: spec,       en: "is a specialization of the generic URI", fr: "est une spécialisation de l'URI générique", ro: "este o specializare a URI-ului generic"}
+  - {use: prov, source: widoco, key: generated,  en: "The documentation was generated at", fr: "Cette documentation a été générée le", ro: "Documentația a fost generată la"}
+  - {use: prov, source: widoco, key: back,       en: "back to",                     fr: "Retour",                    ro: "înapoi la"}
+  - {use: prov, source: widoco, key: back1,      en: "documentation",               fr: "documentation",             ro: "documentație"}
+  - {use: prov, source: widoco, key: back2,      en: "TTL format",                  fr: "format TTL",                ro: "format TTL"}
+  - use: prose
+    source: widoco
+    key: result
+    en:
+      - "The ontology documentation was the result of using the "
+      - " (which itself uses "
+      - " for generating the crossreference section)."
+    fr:
+      - "La documentation de l'ontologie résulte de l'utilisation de "
+      - " (qui utilise "
+      - " pour générer les sections de référencement croisé)."
+    ro:
+      - "Documentația ontologiei a fost generată cu "
+      - " (care folosește la rândul său "
+      - " pentru generarea secțiunii de referințe încrucișate)."
+
+# Front-matter prose that is ours, not Widoco's, but was left out of the
+# 2026-09-01 review for the same reason and comes back with it: the one-sentence
+# italic subtitle of the print cover page (docs/postprocess_titlepage.py,
+# SUBTITLES["ro"]) and of the landing page entry (docs/build.sh), plus the
+# tooltip on the † marker (docs/postprocess_i18n_marker.py, TOOLTIP["ro"]),
+# which was written in English on purpose to match the English chrome this file
+# replaces. Listed here so the reviewer sees every pending Romanian string in
+# one document; the scripts hold their own copies.
+front_matter:
+  - key: subtitle
+    en: "A semantic framework developed by the “Metadata” working group of the Consortium-HN ARIANE to structure the organization, description, and interoperability of metadata describing textual corpora"
+    fr: "Un cadre sémantique développé par le groupe de travail « Métadonnées » du Consortium-HN ARIANE pour structurer l'organisation, la description et l'interopérabilité des métadonnées décrivant les corpus textuels"
+    ro: "Un cadru semantic dezvoltat de grupul de lucru „Metadate” al Consorțiului-HN ARIANE pentru a structura organizarea, descrierea și interoperabilitatea metadatelor care descriu corpusurile textuale"
+  - key: overlay_marker_tooltip
+    en: "Translation by the CAO_CRM team, reviewed by a native speaker; no official Romanian label or definition exists in the CIDOC-CRM/LRMoo/CRMdig sources."
+    fr: "Traduction de travail de l'équipe CAO_CRM, absente des sources officielles CIDOC-CRM/LRMoo/CRMdig."
+    ro: "Traducere realizată de echipa CAO_CRM, revizuită de un vorbitor nativ; nu există etichetă sau definiție oficială în limba română în sursele CIDOC-CRM/LRMoo/CRMdig."

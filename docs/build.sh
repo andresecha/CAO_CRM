@@ -129,18 +129,22 @@ for lang in $LANGS; do
     sed -i "s|pathToIntro=$(pwd)/intro-fr.html|pathToIntro=$(pwd)/intro.html|" "$TMP_CONF"
   fi
 
-  # Romanian runs with Widoco's English chrome, by design. Widoco 1.4.25 ships
-  # UI-string bundles for en/es/fr/it/pt/de/nl/cs only -- there is no ro.properties
-  # in the jar (verified against the pinned 1.4.25 asset), so `-lang ro` makes it
-  # log "Language file not found for ro!! Loading english by default" and render
-  # its own section headings, cross-reference labels and legend in English, while
-  # still selecting the @ro labels and definitions from the overlay above. The
-  # result is an English frame around fully Romanian content, which is the agreed
-  # trade-off until a ro bundle exists upstream. Two consequences worth knowing:
-  # the output file is still named index-ro.html (no collision with the English
-  # page, so this pass can share site/ with the others), and LODE emits one
-  # recoverable "ro.xml not found" XSLT warning that is absorbed by the same
-  # English fallback -- the generated section structure is identical to index-en.html.
+  # The Romanian pass comes out of Widoco in English chrome and is translated
+  # afterwards. Widoco 1.4.25 ships UI-string bundles for en/es/fr/it/pt/de/nl/cs
+  # only -- there is no ro.properties in the jar (verified against the pinned
+  # 1.4.25 asset, and absent from dgarijo/Widoco master too), so `-lang ro` makes
+  # it log "Language file not found for ro!! Loading english by default" and
+  # render its own section headings, cross-reference labels and legend in
+  # English, while still selecting the @ro labels and definitions from the
+  # overlay above. postprocess_ro_chrome.py replaces that chrome further down
+  # this script, from i18n/chrome-ro.yaml.
+  #
+  # Two consequences of the fallback worth knowing: the output file is still
+  # named index-ro.html (no collision with the English page, so this pass can
+  # share site/ with the others), and LODE emits one recoverable "ro.xml not
+  # found" XSLT warning absorbed by the same English fallback -- which is also
+  # why the generated section structure is identical to index-en.html, and
+  # therefore why the post-processing anchors below hold for both.
   java -jar .tools/widoco.jar \
     -ontFile "$ont" \
     -outFolder site \
@@ -160,6 +164,7 @@ if [ -d site/doc ]; then
   cp -rf site/doc/. site/
   rm -rf site/doc
 fi
+
 # Widoco writes the "back to documentation" link of every provenance page with a
 # Windows path separator ("..\index-<lang>.html"), which no other platform
 # resolves -- the link is simply dead when the page is opened on Linux or macOS,
@@ -170,7 +175,6 @@ for lang in $LANGS; do
   [ -f "$f" ] && sed -i 's|href="\.\.\\index-|href="../index-|g' "$f"
 done
 
-
 # Prefix every visible class/property label with its CIDOC-CRM/LRMoo/CRMdig
 # code (e.g. "E7 — Activity"), extracted from each term's own IRI. Runs on
 # every build automatically -- no RDF edit, nothing to keep in sync by hand.
@@ -180,6 +184,24 @@ for lang in $LANGS; do
   f="site/index-${lang}.html"
   [ -f "$f" ] && python3 postprocess_codes.py "$f"
 done
+
+# Romanian only: translate Widoco's and LODE's own interface strings (section
+# headings, cross-reference labels, legend, metadata labels, backlinks), which
+# both tools render in English because neither ships a ro bundle -- see
+# postprocess_ro_chrome.py and i18n/chrome-ro.yaml for the full explanation.
+#
+# Deliberately placed here, right after the code prefixes and BEFORE the
+# References substitution below: at this point the only English left in the page
+# is that chrome, which is exactly what gets replaced. Moving it after the
+# bibliography would mean running it over citations that stay in English on
+# purpose. Two steps further down depend on this ordering and say so in their
+# own comments (postprocess_acknowledgments.py's ro anchor,
+# postprocess_i18n_marker.py's ro tooltip).
+if [ -f i18n/chrome-ro.yaml ] && [ -f site/index-ro.html ]; then
+  python3 postprocess_ro_chrome.py site/index-ro.html index
+  [ -f site/provenance/provenance-ro.html ] && \
+    python3 postprocess_ro_chrome.py site/provenance/provenance-ro.html provenance
+fi
 
 # Widoco has no config option for real References content (unlike pathToIntro
 # for the Introduction) -- it always emits a fixed placeholder sentence per
@@ -196,9 +218,8 @@ fi
 # Same idea for Acknowledgments: Widoco's own paragraph there (thanking the
 # LODE/Widoco developers) is fixed, not configurable -- our own project
 # acknowledgments are inserted just before it. The insertion point is matched
-# on Widoco's own opening words in that paragraph, so `ro` is anchored on the
-# English string -- the Romanian page carries Widoco's English chrome (see the
-# ro pass above), while the inserted acknowledgments themselves are Romanian.
+# on Widoco's own opening words in that paragraph -- for `ro`, on their Romanian
+# rendering, since postprocess_ro_chrome.py has already run by this point.
 for lang in $LANGS; do
   f="site/index-${lang}.html"
   [ -f "$f" ] && python3 postprocess_acknowledgments.py "$f" "$lang"
@@ -316,13 +337,10 @@ fi
 # which serves exactly public/index.html) lands somewhere useful instead of
 # 404ing. Regenerated in full on every build, not hand-maintained.
 #
-# The Romanian entry deliberately carries no italic subtitle, unlike the other
-# three: that one sentence is the only piece of front-matter prose left out of
-# the Romanian review (which covered the acknowledgments, the introduction, the
-# abstract, the description and the 130 glossary terms). Shipping an unreviewed
-# translation, or repeating the English sentence verbatim under a Romanian flag,
-# would both be worse than leaving it out. Add it below, and in SUBTITLES["ro"]
-# in docs/postprocess_titlepage.py, once it comes back reviewed.
+# Each entry's italic subtitle is the same sentence as the print cover page's, so
+# the two must not drift: every language's line here has a twin in SUBTITLES in
+# docs/postprocess_titlepage.py, and for ro a third copy in the `subtitle` entry
+# of i18n/chrome-ro.yaml, where it went out for review. Change them together.
 cat > site/index.html <<HTMLEOF
 <!doctype html>
 <html>
@@ -365,6 +383,7 @@ cat > site/index.html <<HTMLEOF
     <a class="lang" href="index-es.html">🇪🇸 Español</a>
   </li>
   <li>
+    <p class="subtitle">Un cadru semantic dezvoltat de grupul de lucru &bdquo;Metadate&rdquo; al Consor&#539;iului-HN ARIANE pentru a structura organizarea, descrierea &#537;i interoperabilitatea metadatelor care descriu corpusurile textuale.</p>
     <a class="lang" href="index-ro.html">🇷🇴 Română</a>
   </li>
   <li>
