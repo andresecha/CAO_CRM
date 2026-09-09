@@ -12,21 +12,25 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 # `docs/prompts/` — instrucciones para retomar cada revisión pendiente
 
-Tres trabajos del proyecto están detenidos a la espera de que un colega devuelva una revisión.
-Pueden llegar en cualquier orden, con meses de diferencia, y cada uno se retoma en una sesión
-nueva que no recordará nada de las anteriores. Este directorio contiene, para cada uno, un
-documento autosuficiente: qué se recibe, dónde va, qué hay que tocar, cómo se verifica, qué se
-deposita y qué no se debe hacer nunca.
+Este directorio contiene, para cada revisión pendiente, un documento autosuficiente: qué se
+recibe, dónde va, qué hay que tocar, cómo se verifica, qué se deposita y qué no se debe hacer
+nunca. Nacieron porque cada revisión puede volver con meses de diferencia y se retoma en una
+sesión nueva que no recuerda nada de las anteriores.
+
+**De las tres, quedan dos.** El portugués se publicó el 2026-09-04 y el rumano el 2026-09-09;
+sus documentos se conservan como registro de cómo se hizo, no como trabajo pendiente. Solo el
+italiano sigue esperando.
 
 | Archivo | Se activa cuando | Quién revisa | Qué desbloquea |
 |---|---|---|---|
-| [`RETOMAR-ro-revision-chrome.md`](RETOMAR-ro-revision-chrome.md) | Roxana Patras devuelve `review-chrome-ro.md` | Roxana Patras | Publicar la documentación rumana ya generada, y su dataset Nakala (10) |
+| ~~`RETOMAR-ro-revision-chrome.md`~~ | ~~Roxana Patras devuelve `review-chrome-ro.md`~~ | Roxana Patras | **COMPLETADO el 2026-09-09.** El rumano está publicado y sin nada pendiente de revisión. El documento se conserva como registro de cómo se hizo |
 | [`RETOMAR-it-publicacion.md`](RETOMAR-it-publicacion.md) | Simone Rebora devuelve `review-it.md` | Simone Rebora | Incorporar el italiano al build, generar su documentación, publicar los datasets 07 y 11 |
-| [`RETOMAR-pt-publicacion.md`](RETOMAR-pt-publicacion.md) | Ana Salgado confirma su participación **y** devuelve `review-pt.md` | Ana Salgado (participación **no confirmada**) | Incorporar el portugués al build, generar su documentación, publicar los datasets 08 y 12 |
+| ~~`RETOMAR-pt-publicacion.md`~~ | ~~Ana Salgado devuelve `review-pt.md`~~ | Ana Salgado | **COMPLETADO el 2026-09-04.** Aceptó participar y devolvió la revisión; el portugués está publicado. Quedan abiertas con ella las cuestiones del issue #3, y su afiliación y enlace personal |
 
-**Los tres son independientes entre sí.** Ninguno supone que otro se haya ejecutado antes, y los
-números de dataset de Nakala están fijados **por idioma y no por orden de llegada** (italiano → 11,
-portugués → 12), precisamente para que el que llegue primero no condicione al otro.
+**Son independientes entre sí.** Ninguno supone que otro se haya ejecutado antes, y los números de
+dataset de Nakala están fijados **por idioma y no por orden de llegada** (italiano → 11, portugués →
+12), precisamente para que el que llegue primero no condicione al otro. Así se cumplió: el portugués
+llegó antes que el italiano y se publicó como 12, dejando el 11 reservado.
 
 ## Cómo se usan
 

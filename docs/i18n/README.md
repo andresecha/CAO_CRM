@@ -42,7 +42,6 @@ this overlay carries a small dagger (†) with a tooltip saying so.
   (they carry `source: native_review`). The corrected document she returned is
   archived in `review/review2-ro.md`. She is credited as a co-author of the Nakala
   deposit of this layer for it.
-
 - `translations-pt/*.yaml` -- the same terms in Portuguese. **Reviewed and
   corrected on 2026-09-04 by Ana Salgado**, a native speaker of European
   Portuguese: 20 definitions corrected, plus the acknowledgments, the
@@ -62,6 +61,23 @@ this overlay carries a small dagger (†) with a tooltip saying so.
   translation fixed once per language, so every batch reuses the same word
   instead of drifting. Entries the native review overrode are marked
   `source: native_review`.
+- `chrome-ro.yaml` -- the Romanian rendering of Widoco's and LODE's *own*
+  interface strings (section headings, the labels above each list of
+  super-classes and domains, navigation links, metadata labels, legend,
+  tooltips), which neither tool provides: there is no `ro.properties` in Widoco
+  1.4.25 and no `ro.xml` in LODE. Each entry carries the two tools' English and
+  French strings alongside ours -- the English is the lookup key against the
+  generated HTML and must not be edited; the French is there as an authoritative
+  parallel for whoever reviews the Romanian. Consumed by
+  `docs/postprocess_ro_chrome.py`. Unlike the overlays above, this never touches
+  the RDF at all: these strings belong to the documentation tool, not to the
+  model. **Reviewed and corrected on 2026-09-09 by [Roxana Patras](https://dhl.uaic.ro/taqwa/elementor-page-2114/members-2/)**
+  in a second pass, after the one she returned for the glossary terms: 24 strings
+  corrected, the prose blocks and the front matter approved as drafted. Her
+  corrections were grammatical rather than lexical and run in one direction —
+  definite articles instead of bare nouns, and the analytic "are ca" instead of a
+  bare verb; follow that pattern if new strings are added. The corrected document
+  is archived in `review/review-chrome-ro.md`.
 - `term_inventory.json` -- generated snapshot of all 130 module terms and
   which official languages each one already has, used to plan/verify
   coverage.
@@ -84,6 +100,13 @@ this overlay carries a small dagger (†) with a tooltip saying so.
   acknowledgments, the introduction, the abstract/description, and all 130
   terms. There is no automated path back: a returned document is reintegrated
   into the four sources it came from by hand (see "Where a review lands" below).
+- `scripts/build_chrome_review_doc.py` -- the same idea for `chrome-ro.yaml`,
+  producing `review/review-chrome-ro.md`. A separate script because
+  `build_review_doc.py` works term by term off `term_inventory.json` and the
+  overlays, and these strings exist in no ontology. Corrections come back into
+  the `ro:` column of `chrome-ro.yaml`, plus `SUBTITLES["ro"]` in
+  `docs/postprocess_titlepage.py`, the Romanian landing-page subtitle in
+  `docs/build.sh`, and `TOOLTIP["ro"]` in `docs/postprocess_i18n_marker.py`.
 
 ## Regenerating after a translation edit
 
@@ -109,6 +132,10 @@ per section of the document:
 | B. Introduction / Status of this document | `docs/intro-<lang>.html` |
 | C. Abstract & description | `abstract=` / `description=` in `docs/config-<lang>.properties` |
 | D. Term-by-term glossary | `label`/`comment` in `translations-<lang>/*.yaml` |
+
+`review/review-chrome-ro.md` is a separate document with its own destinations,
+listed under `build_chrome_review_doc.py` above; it covers only strings that
+belong to Widoco/LODE or to the page front matter, never a model term.
 
 Re-running `build_review_doc.py` + `prepend_review_frontmatter.py` after
 reintegration should reproduce the corrected document exactly; that round trip
