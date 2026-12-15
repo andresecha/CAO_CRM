@@ -33,8 +33,8 @@ public/
 # Italian: AI-assisted draft translation, not yet reviewed by a native speaker.
 # Not wired into docs/build.sh's language loop, and not committed until Simone
 # Rebora returns docs/i18n/review/review-it.md and the corrections are carried in.
-# Do not delete -- this is deliberate work in progress, not dead weight. The step
-# by step is in docs/prompts/RETOMAR-it-publicacion.md.
+# Do not delete -- this is deliberate work in progress, not dead weight. How to
+# resume it is summarised in docs/README.md, "Pending review: Italian".
 documentation/it/
 docs/intro-it.html
 docs/config-it.properties
@@ -51,10 +51,22 @@ documentation/pt/
 
 # Romanian is published: its translation layer was reviewed by a native speaker
 # (2026-09-01) and is wired into docs/build.sh, so everything the ro build consumes
-# is tracked. Two Romanian exceptions stay ignored, on purpose:
-#   - documentation/ro/, the ten pedagogical .md files, was explicitly left out of
-#     that review and is still an unreviewed AI-assisted draft;
-#   - docs/i18n/review/, the round-trip review documents themselves (including the
-#     corrected review2-ro.md), which are working material, not a published artifact.
+# is tracked. One Romanian exception stays ignored, on purpose: documentation/ro/,
+# the ten pedagogical .md files, was explicitly left out of that review and is
+# still an unreviewed AI-assisted draft.
 documentation/ro/
-docs/i18n/review/
+
+# docs/i18n/review/: the review documents *returned* by the native speakers
+# (review2-ro.md, review-pt.md, review-chrome-ro.md) are tracked, so every review
+# can be traced and reproduced. Ignored in that folder: the drafts as they were
+# *sent* (unreviewed AI-assisted text) and the correspondence with reviewers.
+# review-it.md becomes tracked once Simone Rebora returns it corrected.
+docs/i18n/review/review-it.md
+docs/i18n/review/review-ro.md
+docs/i18n/review/emails.md
+docs/i18n/review/reply-*.md
+
+# docs/prompts/: working notes kept locally on the maintainer's machine (notably
+# the step-by-step for carrying in the Italian review), not published. Everything
+# a person needs to resume the work is in the READMEs.
+docs/prompts/

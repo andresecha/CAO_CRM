@@ -27,13 +27,28 @@ bash docs/build.sh ontology/CAO_CRM-1.0.rdf
 
 **Published via GitHub Pages:** see `.github/workflows/pages.yml` at the repo root — it copies `docs/site/` verbatim into `public/` on every push to the default branch; it does not rebuild via Widoco in CI (no JDK needed there), so the committed `docs/site/` must already be current. (The GitLab CI/CD equivalent, `.gitlab-ci.yml`, applies to the institutional GitLab copy — see README.md section 5.)
 
-## Pending reviews: how to resume each one
+## Pending review: Italian
 
-Three language editions are waiting on a colleague's review, and each will be resumed in a session
-that remembers nothing of the ones before it. `prompts/` holds one self-contained document per
-pending review — what arrives, where it goes, what to wire, how to verify it, what gets deposited on
-Nakala, and what must never be done. See [`prompts/README.md`](prompts/README.md); the three are
-independent of one another and of the order in which the reviews come back.
+Romanian and Portuguese are reviewed and published; only Italian is still waiting, on Simone
+Rebora's review of `docs/i18n/review/review-it.md`. Its draft files are gitignored (see the
+Italian block of `.gitignore`). When the corrected document comes back:
+
+1. Check that it actually differs from the copy that was sent, then save it over
+   `docs/i18n/review/review-it.md` and remove that line from `.gitignore`.
+2. Carry its four sections into their sources, changing only the Italian (the table is in
+   `docs/i18n/README.md`, "Where a review lands"): A into `PARAGRAPHS["it"]` of
+   `docs/postprocess_acknowledgments.py`, B into `docs/intro-it.html`, C into
+   `docs/config-it.properties`, D (the 130 terms) into `docs/i18n/translations-it/*.yaml`. Then,
+   from `docs/i18n/`, run `python3 scripts/compile_i18n_overlay.py translations-it
+   CAO_CRM-1.0-i18n-it.ttl it` and `python3 scripts/check_consistency.py translations-it
+   glossary_crosswalk-it.yaml term_inventory.json`; regenerating the review document with
+   `build_review_doc.py it` must reproduce what the reviewer returned.
+3. Wire `it` into `docs/build.sh` and into the per-language dictionaries of the post-processing
+   scripts, following what was done for `pt`, and take the Italian files out of `.gitignore`.
+4. Run `make docs` and `make validate`; check that the other four languages come back unchanged and
+   that the Italian page and PDF read correctly.
+5. Credit the reviewer, update this README and `docs/i18n/README.md`, and deposit the Italian layer
+   and documentation on Nakala.
 
 ## Build design notes
 

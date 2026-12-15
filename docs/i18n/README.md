@@ -20,7 +20,7 @@ definitions everywhere, and English-only labels for every LRMoo/CRMdig term,
 regardless of which language a reader selected.
 
 **This directory is not part of the official CIDOC-CRM/LRMoo/CRMdig sources.**
-It supplies French, Spanish and Romanian labels and definitions, produced by
+It supplies French, Spanish, Romanian and Portuguese labels and definitions, produced by
 the CAO_CRM team, for exactly the gaps described above. It is merged into a
 *temporary* copy of the ontology only when generating the human-readable
 documentation (`docs/build.sh`) -- `ontology/CAO_CRM-1.0.rdf` itself is never
@@ -54,7 +54,8 @@ this overlay carries a small dagger (†) with a tooltip saying so.
   supplies only the remaining 54 labels, plus the 89 definitions (no source
   translates those in any language).
 - `translations-it/` -- Italian draft, not yet reviewed, not wired into
-  `docs/build.sh`, gitignored. See `docs/prompts/RETOMAR-it-publicacion.md`.
+  `docs/build.sh`, gitignored. How to resume it: `docs/README.md`, "Pending
+  review: Italian".
 - `glossary_crosswalk.yaml`, `glossary_crosswalk-ro.yaml`,
   `glossary_crosswalk-pt.yaml` -- the ~35 recurring
   CIDOC-CRM concept-words (Actor, Activity, Physical Thing...) with their
