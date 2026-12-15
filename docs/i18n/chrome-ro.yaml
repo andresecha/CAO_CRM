@@ -52,7 +52,7 @@ strings:
   # -- LODE relation labels: the <dt> of every <dl class="description">, i.e. the
   # -- line above each list of super-classes, domains, ranges... in the
   # -- cross-reference section. Matched on the exact stripped text of the <dt>.
-  - {use: dt, source: lode, key: hassuperclasses,         en: "has super-classes",          fr: "a pour super-classes",       ro: "are supraclase"}
+  - {use: dt, source: lode, key: hassuperclasses,         en: "has super-classes",          fr: "a pour super-classes",       ro: "are ca supraclase"}
   - {use: dt, source: lode, key: hassubclasses,           en: "has sub-classes",            fr: "a pour sous-classes",        ro: "are ca subclase"}
   - {use: dt, source: lode, key: hassuperproperties,      en: "has super-properties",       fr: "a pour super-propriétés",    ro: "are ca supraproprietăți"}
   - {use: dt, source: lode, key: hassubproperties,        en: "has sub-properties",         fr: "a pour sous-propriétés",     ro: "are ca subproprietăți"}
