@@ -18,12 +18,31 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$(dirname "$0")"
 mkdir -p .tools
 
+# ============================================================================
+# OJO AQUÍ: la documentación y la integración continua (CI) dependen de que
+# Widoco sea EXACTAMENTE la versión 1.4.25. No cambiar la URL a "latest" ni
+# subir de versión "porque sí".
+#
+#  - Con "latest" el CI se rompió en diciembre de 2026: al salir la 1.4.26,
+#    esa dirección dejó de servir el jar de la 1.4.25 (404) y el paso
+#    "Build documentation" fallaba con "Invalid or corrupt jarfile".
+#  - Las páginas de docs/site/ están commiteadas y generadas con la 1.4.25. La
+#    traducción de la interfaz rumana (docs/postprocess_ro_chrome.py y
+#    docs/i18n/chrome-ro.yaml) busca los textos en inglés exactos que escribe
+#    esa versión; otra versión puede cambiarlos y dejar inglés en la página
+#    rumana. El build no falla por eso: como mucho imprime un WARNING.
+#
+# Para cambiar de versión a propósito: cambiar la URL y la suma SHA-256 de abajo
+# (sha256sum del jar nuevo), borrar docs/.tools/widoco.jar (si existe no se vuelve
+# a descargar), ejecutar `make docs`, comprobar que las páginas de las cinco
+# lenguas sigan bien (sobre todo que no quede inglés en index-ro.html) y
+# commitear docs/site/ junto con este archivo.
+# ============================================================================
 if [ ! -f .tools/widoco.jar ]; then
-  # NB: asset filename includes a JDK suffix (verified 2026-07-01 against the
-  # v1.4.25 release) — check `curl -s https://api.github.com/repos/dgarijo/Widoco/releases/latest`
-  # if this 404s on a future Widoco release.
-  curl -L -o .tools/widoco.jar \
-    https://github.com/dgarijo/Widoco/releases/latest/download/widoco-1.4.25-jar-with-dependencies_JDK-17.jar
+  curl -fL -o .tools/widoco.jar \
+    https://github.com/dgarijo/Widoco/releases/download/v1.4.25/widoco-1.4.25-jar-with-dependencies_JDK-17.jar
+  echo "be57a270fffb91e55810fa308717e704a44e2e7c027a3d68125a49da6c8b4e2b  .tools/widoco.jar" \
+    | sha256sum -c - || { rm -f .tools/widoco.jar; exit 1; }
 fi
 
 # Companion serializations (Turtle, N-Triples, JSON-LD) alongside the master
